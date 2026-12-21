@@ -26,7 +26,14 @@
     const reject = document.createElement("button"); reject.textContent = es ? "Rechazar anal?tica" : "Reject analytics";
     const privacy = document.createElement("a"); privacy.href = "https://policies.google.com/privacy"; privacy.target = "_blank"; privacy.rel = "noopener noreferrer"; privacy.textContent = es ? "Privacidad de Google" : "Google privacy policy";
     accept.onclick = () => { localStorage.setItem(key, "yes"); box.remove(); start(); };
-    reject.onclick = () => { const wasLoaded = loaded; localStorage.setItem(key, "no"); box.remove(); if (wasLoaded) location.reload(); };
+    reject.onclick = () => { const wasLoaded = loaded; localStorage.setItem(key, "no");
+      for (const cookie of document.cookie.split(";")) {
+        const name = cookie.trim().split("=")[0];
+        if (name === "_ga" || name.startsWith("_ga_")) {
+          for (const domain of ["", "; domain=" + location.hostname, "; domain=.giovanniromero.dev"]) document.cookie = name + "=; Max-Age=0; path=/" + domain;
+        }
+      }
+      box.remove(); if (wasLoaded) location.reload(); };
     box.append(p, accept, reject, privacy); document.body.append(box);
   }
   document.getElementById("privacy-settings").addEventListener("click", show);
