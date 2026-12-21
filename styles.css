@@ -3,4 +3,3 @@
 
 .language{display:flex;gap:12px;align-items:center;font-size:12px;white-space:nowrap}.language a{color:#577062;text-decoration:none}.language a[aria-current=page]{font-weight:700;color:#2c6548;text-decoration:underline;text-underline-offset:4px}@media(max-width:480px){header{gap:12px;padding:0 16px}.nav{font-size:11px}.language{gap:8px;font-size:11px}.brand{font-size:20px}}
 
-.consent{position:fixed;z-index:1000;bottom:1rem;left:1rem;right:1rem;max-width:620px;padding:1.2rem;background:#fff;color:#161616;border:1px solid #777;box-shadow:0 4px 24px #0003}.consent p{margin:0 0 1rem}.consent button,.consent a{margin:0 .6rem .4rem 0;padding:.5rem}.consent button{cursor:pointer}
