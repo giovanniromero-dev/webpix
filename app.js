@@ -55,7 +55,7 @@ async function processItem(item, options) {
 $('run').onclick = async () => {
   const width = Number($('width').value); if (!Number.isInteger(width) || width < 100 || width > 6000) { status.textContent = t('Introduce un ancho entre 100 y 6000 píxeles.', 'Enter a width between 100 and 6000 pixels.'); return; }
   const heightValue = $('height').value; const height = heightValue === '' ? Infinity : Number(heightValue);
-  if (heightValue !== '' && (!Number.isInteger(height) || height < 100 || height > 6000)) { status.textContent = t('Introduce una altura entre 100 y 6000 p?xeles, o d?jala vac?a.', 'Enter a height between 100 and 6000 pixels, or leave it empty.'); return; }
+  if (heightValue !== '' && (!Number.isInteger(height) || height < 100 || height > 6000)) { status.textContent = t('Introduce una altura entre 100 y 6000 píxeles, o déjala vacía.', 'Enter a height between 100 and 6000 pixels, or leave it empty.'); return; }
   const options = {width, height, format: $('format').value, quality: Number($('quality').value) / 100}; busy = true; items.forEach(i => { delete i.output; delete i.error; }); render();
   for (let n = 0; n < items.length; n++) { status.textContent = (es ? `Procesando ${n + 1} de ${items.length}…` : `Processing ${n + 1} of ${items.length}…`); try { await processItem(items[n], options); } catch (e) { items[n].error = e.message || t('No se ha podido procesar.', 'Could not process this image.'); } render(); }
   busy = false; const done = items.filter(i => i.output); const before = done.reduce((a, i) => a + i.file.size, 0), after = done.reduce((a, i) => a + i.output.size, 0);
